@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="sv" href="sundmark.sv.html">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 .crumb { padding-block: 12px; align-items: center; font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
 .crumb > a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: var(--r-sm); color: var(--ink-soft); text-decoration: none; transition: background-color .2s, color .2s; }
@@ -174,13 +174,13 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} img{max-width:100%} [hidden]{display:none!important} body{margin:0}</style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
 <div class="wrap">
   <nav class="crumb" aria-label="Webbplats"><a href="./?lang=sv"><i data-icon="arrow-left"></i>Alla projekt</a><span class="lang" role="group" aria-label="Språk"><a href="sundmark.html" hreflang="en" lang="en" aria-label="English" onclick="try{localStorage.setItem('portfolio-lang','en')}catch(e){}"><i data-icon="flag-gb"></i><span>EN</span></a><a href="sundmark.sv.html" hreflang="sv" lang="sv" aria-label="Svenska" aria-current="true"><i data-icon="flag-se"></i><span>SV</span></a></span></nav>
   <header class="hero">
-    <canvas id="topo" aria-hidden="true"></canvas>
     <p class="eyebrow">Portfolio · Unreal Engine 5.8 · 2026</p>
     <h1>Sundmark <span>World Builder</span></h1>
     <p class="lede">En procedurell pipeline som gör om en skriven designbrief till en spelbar nordisk postapokalyptisk region på 8 × 8 km i Unreal Engine, och en testanläggning där varje gameplaysystem i spelet kan provas i ett eget rum.</p>
@@ -390,12 +390,12 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 </div>
 
 <script src="ui.js"></script>
-<script src="fx.js"></script>
 <script>
 (function () {
   // --- topographic lines behind the title (a fixed noise field, drawn once) ---
   const cv = document.getElementById("topo");
   function topo() {
+    if (!cv) return;
     if (window.PortfolioFX) { PortfolioFX.terrain(cv); return; } // live 3D terrain (fx.js); the 2D contours below are the fallback
     const r = cv.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));

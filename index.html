@@ -1,8 +1,9 @@
 <title>Linus Virebrand Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="theme.css">
 <script type="application/json" id="site-data">{
  "name": "Linus Virebrand",
  "headline": "Software engineering student · Game and AI developer",
@@ -17,6 +18,15 @@
   "school",
   "building"
  ],
+ "hero": {
+  "src": "img/sm-castle.jpg",
+  "alt": "A stone castle keep rising out of a dense spruce forest, seen from the air",
+  "caption": "Sundmark, the open world of my survival RPG in Unreal Engine 5. Editor still.",
+  "sv": {
+   "alt": "En borg i sten som reser sig ur en tät granskog, sedd från luften",
+   "caption": "Sundmark, den öppna världen i mitt överlevnadsspel i Unreal Engine 5. Stillbild från editorn."
+  }
+ },
  "projects": [
   {
    "title": "Sundmark World Builder",
@@ -59,6 +69,40 @@
    },
    "demo": "media.html#trailer",
    "demoLabel": "Watch the trailer"
+  },
+  {
+   "title": "Jönköping 1:1",
+   "year": "2026",
+   "role": "Design and direction, AI-assisted engineering",
+   "summary": "A second, larger map for the same game: Jönköping and Huskvarna at real scale over 20 × 20 km, built from elevation data and OpenStreetMap. Lake Vättern, Munksjön, 184 lakes, 345 streams and about 21 000 buildings, with a modular 1:1 building kit and a road tool for real junctions.",
+   "tags": [
+    "Unreal Engine 5.8",
+    "OpenStreetMap",
+    "Python",
+    "Blender",
+    "Procedural generation",
+    "World design"
+   ],
+   "link": "#jonkoping",
+   "linkLabel": "See the map",
+   "cover": {
+    "src": "img/jk-air-centrum.jpg"
+   },
+   "coverAlt": "Jönköping from the air over Lake Vättern, the city centre between Vättern and Munksjön",
+   "sv": {
+    "role": "Design och regi, AI-assisterad utveckling",
+    "summary": "En andra, större karta till samma spel: Jönköping och Huskvarna i verklig skala över 20 × 20 km, byggd från höjddata och OpenStreetMap. Vättern, Munksjön, 184 sjöar, 345 vattendrag och ungefär 21 000 byggnader, med en modulär byggsats i skala 1:1 och ett vägverktyg för riktiga korsningar.",
+    "tags": [
+     "Unreal Engine 5.8",
+     "OpenStreetMap",
+     "Python",
+     "Blender",
+     "Procedurell generering",
+     "Världsdesign"
+    ],
+    "linkLabel": "Se kartan",
+    "coverAlt": "Jönköping från luften över Vättern, centrum mellan Vättern och Munksjön"
+   }
   },
   {
    "title": "DevMind",
@@ -650,16 +694,16 @@
     "text": "procedural region, built from a design brief"
    },
    {
+    "n": "20 × 20 km",
+    "text": "of Jönköping at real scale, from map data"
+   },
+   {
     "n": "11",
     "text": "gameplay systems, each with its own test room"
    },
    {
     "n": "3",
     "text": "larger projects, each built over weeks to months, plus the Amastack site and three smaller tests"
-   },
-   {
-    "n": "5",
-    "text": "3D models you can turn in the browser"
    }
   ],
   "sv": {
@@ -669,22 +713,250 @@
      "text": "procedurell region, byggd från en designbrief"
     },
     {
+     "n": "20 × 20 km",
+     "text": "av Jönköping i verklig skala, från kartdata"
+    },
+    {
      "n": "11",
      "text": "gameplaysystem, vart och ett med eget testrum"
     },
     {
      "n": "3",
      "text": "större projekt, vart och ett byggt under veckor till månader, plus Amastacks webbplats och tre mindre tester"
-    },
-    {
-     "n": "5",
-     "text": "3D-modeller som går att vrida i webbläsaren"
     }
    ]
+  }
+ },
+ "jonkoping": {
+  "title": "Jönköping, 20 × 20 km",
+  "intro": "The newest map for MySurvivalGame is a real place: Jönköping and Huskvarna at 1:1 scale. The terrain comes from elevation data, the water, roads and buildings from OpenStreetMap, and everything is placed by script so the map can be rebuilt. Work in progress: the views below are the parts that are far enough along to show.",
+  "map": {
+   "src": "img/jk-map-whole.jpg",
+   "caption": "The whole 20 × 20 km Jönköping map, drawn from the level's data: terrain, Lake Vättern, lakes and streams, forest, fields, roads and about 21 000 buildings.",
+   "sv": {
+    "caption": "Hela Jönköpingskartan på 20 × 20 km, ritad från nivåns data: terräng, Vättern, sjöar och vattendrag, skog, åkrar, vägar och ungefär 21 000 byggnader.",
+    "label": "Karta ritad från nivåns data",
+    "alt": "Hela Jönköpingskartan på 20 × 20 km, ritad från nivåns data: terräng, Vättern, sjöar och vattendrag, skog, åkrar, vägar och ungefär 21 000 byggnader."
+   },
+   "label": "Map drawn from the level data",
+   "alt": "The whole 20 × 20 km Jönköping map, drawn from the level's data: terrain, Lake Vättern, lakes and streams, forest, fields, roads and about 21 000 buildings."
+  },
+  "facts": [
+   {
+    "n": "20 × 20 km",
+    "text": "at real scale, Jönköping, Huskvarna and the country around"
+   },
+   {
+    "n": "21 000",
+    "text": "buildings placed from OpenStreetMap footprints"
+   },
+   {
+    "n": "184 · 345",
+    "text": "lakes and streams, plus Lake Vättern and Munksjön"
+   },
+   {
+    "n": "0.6 m",
+    "text": "module grid of the building kit, with automatic checks for clipping and holes"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "img/jk-air-vastra.jpg",
+    "caption": "Västra centrum and the shore, with villas on the hills.",
+    "sv": {
+     "caption": "Västra centrum och stranden, med villor på höjderna.",
+     "label": "Stillbild från Unreal-editorn",
+     "alt": "Västra centrum och stranden, med villor på höjderna."
+    },
+    "label": "Unreal Engine editor still",
+    "alt": "Västra centrum and the shore, with villas on the hills."
+   },
+   {
+    "src": "img/jk-air-oster.jpg",
+    "caption": "Öster and the lake front towards Huskvarna.",
+    "sv": {
+     "caption": "Öster och strandkanten mot Huskvarna.",
+     "label": "Stillbild från Unreal-editorn",
+     "alt": "Öster och strandkanten mot Huskvarna."
+    },
+    "label": "Unreal Engine editor still",
+    "alt": "Öster and the lake front towards Huskvarna."
+   },
+   {
+    "src": "img/jk-top-centrum.jpg",
+    "caption": "Straight down over the centre, north up: Munksjön, the canal and the city blocks.",
+    "sv": {
+     "caption": "Rakt ovanifrån över centrum, norr uppåt: Munksjön, kanalen och kvarteren.",
+     "label": "Stillbild från Unreal-editorn",
+     "alt": "Rakt ovanifrån över centrum, norr uppåt: Munksjön, kanalen och kvarteren."
+    },
+    "label": "Unreal Engine editor still",
+    "alt": "Straight down over the centre, north up: Munksjön, the canal and the city blocks."
+   },
+   {
+    "src": "img/jk-phus-section.jpg",
+    "caption": "P-huset Skeppsbron from the modular 1:1 kit, checked by script for clipping, holes and headroom (Blender render).",
+    "sv": {
+     "caption": "P-huset Skeppsbron byggt av den modulära 1:1-byggsatsen, kontrollerat med skript för krockar, hål och takhöjd (Blender-rendering).",
+     "label": "Blender-rendering",
+     "alt": "P-huset Skeppsbron byggt av den modulära 1:1-byggsatsen, kontrollerat med skript för krockar, hål och takhöjd (Blender-rendering)."
+    },
+    "label": "Blender render",
+    "alt": "P-huset Skeppsbron from the modular 1:1 kit, checked by script for clipping, holes and headroom (Blender render)."
+   }
+  ],
+  "points": [
+   "Real data first: the coastline, lakes, streams, roads and building footprints come from OpenStreetMap; the terrain from elevation map tiles.",
+   "A modular building kit at 1:1 on the Swedish 0.6 m grid. The first landmark, P-huset Skeppsbron, is built from it and checked by script for clipping, holes, headroom and stairs.",
+   "A road tool that designs streets the way Cities: Skylines does: junctions, kerbs and markings from the network instead of strips draped on the terrain. Tried in two districts so far."
+  ],
+  "sv": {
+   "title": "Jönköping, 20 × 20 km",
+   "intro": "Den nyaste kartan till MySurvivalGame är en riktig plats: Jönköping och Huskvarna i skala 1:1. Terrängen kommer från höjddata, vatten, vägar och byggnader från OpenStreetMap, och allt placeras med skript så att kartan kan byggas om. Pågående arbete: bilderna nedan är de delar som har kommit tillräckligt långt för att visas.",
+   "facts": [
+    {
+     "n": "20 × 20 km",
+     "text": "i verklig skala, Jönköping, Huskvarna och landet runt omkring"
+    },
+    {
+     "n": "21 000",
+     "text": "byggnader placerade från OpenStreetMaps husgrunder"
+    },
+    {
+     "n": "184 · 345",
+     "text": "sjöar och vattendrag, plus Vättern och Munksjön"
+    },
+    {
+     "n": "0,6 m",
+     "text": "modulnät i byggsatsen, med automatiska kontroller av krockar och hål"
+    }
+   ],
+   "points": [
+    "Riktig data först: strandlinjen, sjöar, vattendrag, vägar och husgrunder kommer från OpenStreetMap, terrängen från höjddata.",
+    "En modulär byggsats i skala 1:1 på det svenska modulnätet 0,6 m. Det första landmärket, P-huset Skeppsbron, är byggt av den och kontrollerat med skript för krockar, hål, takhöjd och trappor.",
+    "Ett vägverktyg som ritar gator som i Cities: Skylines: korsningar, kantsten och vägmarkeringar från vägnätet i stället för band som läggs ovanpå terrängen. Provat i två stadsdelar hittills."
+   ]
+  }
+ },
+ "timeline": {
+  "title": "How the game was built",
+  "intro": "MySurvivalGame from the first NPC code to the Jönköping map, step by step. Every line can be checked against the project's commit history.",
+  "items": [
+   {
+    "date": "2025-11",
+    "title": "First NPC systems",
+    "text": "The project starts with NPC health, behaviour in StateTree and navigation.",
+    "sv": {
+     "title": "Första NPC-systemen",
+     "text": "Projektet börjar med NPC-hälsa, beteende i StateTree och navigering."
+    }
+   },
+   {
+    "date": "2026-09-25",
+    "title": "Game systems in one push",
+    "text": "Save and load rewritten, inventory and transfer screens, a HUD with compass, XP and a perk tree, crafting and scrapping, lockpicking and terminal hacking, a quest system, 185 written NPC conversations, a settlement build mode with a navmesh NPCs can use, Fallout 4-style controls and light-based stealth.",
+    "sv": {
+     "title": "Spelsystem i ett svep",
+     "text": "Spara och ladda omskrivet, inventarie- och överföringsskärmar, en HUD med kompass, XP och ett perkträd, crafting och skrotning, låsdyrkning och terminalhackning, ett questsystem, 185 skrivna NPC-samtal, ett byggläge för bosättningar med navmesh som NPC:er kan gå på, Fallout 4-liknande kontroller och ljusbaserad smygning."
+    }
+   },
+   {
+    "date": "2026-09-26 – 09-30",
+    "title": "Test facility and MetaHumans",
+    "text": "A test facility with a hub and ten rooms, one per mechanic, generated by one script. Ladders for player and NPCs, grenades, aiming down sights, and 28 MetaHuman NPC presets with 31 faces.",
+    "sv": {
+     "title": "Testanläggning och MetaHumans",
+     "text": "En testanläggning med en hall och tio rum, ett per mekanik, genererad av ett skript. Stegar för spelare och NPC:er, granater, sikte och 28 MetaHuman-NPC:er med 31 ansikten."
+    }
+   },
+   {
+    "date": "2026-10-05",
+    "title": "Music and radios",
+    "text": "A score that follows the time of day, and radios placed in the world that play the game's own songs in 3D.",
+    "sv": {
+     "title": "Musik och radio",
+     "text": "Musik som följer tiden på dygnet, och radioapparater utplacerade i världen som spelar spelets egna låtar i 3D."
+    }
+   },
+   {
+    "date": "2026-10-08 – 10-13",
+    "title": "The map generator",
+    "text": "MapGen, a Python pipeline that builds towns from modular kits: planned street grids, perimeter blocks, facades from an Unreal PCG shape grammar, boulevards, parks, overgrowth and landscape grass.",
+    "sv": {
+     "title": "Kartgeneratorn",
+     "text": "MapGen, en Python-kedja som bygger städer av modulära byggsatser: planerade gatunät, kvarter, fasader från en formgrammatik i Unreal PCG, boulevarder, parker, igenväxning och landskapsgräs."
+    }
+   },
+   {
+    "date": "2026-10-13 – 10-22",
+    "title": "Terrain, water and the 8 × 8 km world plan",
+    "text": "Rivers that run down the terrain, lakes, coast, rock walls and scree, checked by a defect audit over about 80 terrain versions. The region Sundmark is planned as a game map: towns, villages, farms and more than 24 places of interest on a road network.",
+    "sv": {
+     "title": "Terräng, vatten och världsplanen på 8 × 8 km",
+     "text": "Floder som rinner nedför terrängen, sjöar, kust, klippväggar och rasbranter, kontrollerade av en felrevision genom ungefär 80 terrängversioner. Regionen Sundmark planeras som en spelkarta: städer, byar, gårdar och fler än 24 intressanta platser längs ett vägnät."
+    }
+   },
+   {
+    "date": "2026-10-23 – 10-27",
+    "title": "Into Unreal: the playable demo slice",
+    "text": "The plan is built into Unreal: the town Kvarnvik, a Swedish wooden house kit made in Blender, a church, a monastery close and a park cemetery. The 2.5 km demo slice rebuilds headless in about four minutes, runs at 88 fps at the town square in the editor test, and gets a navmesh and bridges.",
+    "sv": {
+     "title": "In i Unreal: den spelbara demobiten",
+     "text": "Planen byggs in i Unreal: staden Kvarnvik, en byggsats med svenska trähus gjord i Blender, en kyrka, ett kloster och en parkkyrkogård. Demobiten på 2,5 km byggs om utan editor på ungefär fyra minuter, går i 88 fps på torget i editortestet och får navmesh och broar."
+    }
+   },
+   {
+    "date": "2026-10-29 – 11-03",
+    "title": "Real roads",
+    "text": "The road network becomes a junction graph of game road actors with real road surfaces: rounded junctions, wear, edge posts, guard rails, signs and wrecks. A neutral Nordic daylight preset.",
+    "sv": {
+     "title": "Riktiga vägar",
+     "text": "Vägnätet blir en korsningsgraf av vägobjekt i spelet med riktiga vägytor: rundade korsningar, slitage, kantstolpar, räcken, skyltar och vrak. En neutral nordisk dagsljusinställning."
+    }
+   },
+   {
+    "date": "2026-11-12 – 11-17",
+    "title": "Combat feel and a new interface",
+    "text": "Recoil, bullet drop, stamina and timed melee. A HUD in one terminal colour, and an inventory rebuilt with a live picture of the character, item tiers and legendary weapon effects. Not play-tested yet.",
+    "sv": {
+     "title": "Stridskänsla och nytt gränssnitt",
+     "text": "Rekyl, kulfall, uthållighet och tajmade närstrider. En HUD i en terminalfärg och ett ombyggt inventarie med en levande bild av karaktären, föremålsnivåer och legendariska vapeneffekter. Inte speltestat än."
+    }
+   },
+   {
+    "date": "2026-11-19 – 11-25",
+    "title": "A living world and nature",
+    "text": "NPCs sit on furniture and holster their weapons, a settlement the player can claim, pursuit by a Stalker. Dug brooks, waterfalls and cliffs, reeds and water lilies by the shore, a forest floor and rocks.",
+    "sv": {
+     "title": "En levande värld och natur",
+     "text": "NPC:er sätter sig på möbler och hölstrar vapnen, en bosättning som spelaren kan ta över, förföljelse av en Stalker. Grävda bäckar, vattenfall och klippor, vass och näckrosor vid stranden, skogsmark och stenar."
+    }
+   },
+   {
+    "date": "2026-11-23",
+    "title": "Buildings from the asset library",
+    "text": "Buildings assembled from bought packs can be read out of their demo maps and placed in the world with levelled ground, a drive and a navmesh. The first one is an overgrown factory in the forest.",
+    "sv": {
+     "title": "Byggnader från tillgångsbiblioteket",
+     "text": "Byggnader som satts ihop av köpta paket kan läsas ut ur sina demokartor och placeras i världen med planad mark, infart och navmesh. Den första är en igenvuxen fabrik i skogen."
+    }
+   },
+   {
+    "date": "2026-11-28 – 11-30",
+    "title": "Jönköping, 20 × 20 km",
+    "text": "A new map of Jönköping and Huskvarna at 1:1 scale from elevation data and OpenStreetMap: Lake Vättern, Munksjön, 184 lakes, 345 streams and about 21 000 buildings. A modular building kit on a 0.6 m grid, with automatic checks for clipping and holes, and a road tool that designs streets and junctions the way Cities: Skylines does, tried in two districts.",
+    "sv": {
+     "title": "Jönköping, 20 × 20 km",
+     "text": "En ny karta över Jönköping och Huskvarna i skala 1:1 från höjddata och OpenStreetMap: Vättern, Munksjön, 184 sjöar, 345 vattendrag och ungefär 21 000 byggnader. En modulär byggsats på ett rutnät om 0,6 m, med automatiska kontroller av krockar och hål, och ett vägverktyg som ritar gator och korsningar som i Cities: Skylines, provat i två stadsdelar."
+    }
+   }
+  ],
+  "sv": {
+   "title": "Så har spelet byggts upp",
+   "intro": "MySurvivalGame från den första NPC-koden till Jönköpingskartan, steg för steg. Varje rad går att kontrollera mot projektets commit-historik."
   }
  }
 }</script>
 <div id="app"></div>
 <script src="ui.js"></script>
-<script src="fx.js"></script>
 <script src="app.js"></script>

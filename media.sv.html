@@ -9,26 +9,28 @@
 <meta name="description" content="Speltagningar och skärmbilder från Linus Virebrands spelprojekt.">
 <link rel="alternate" hreflang="en" href="media.html">
 <link rel="alternate" hreflang="sv" href="media.sv.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 /* Demos: one plate per project. A label says what the footage is: a recording of play, or a sequence of stills. */
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
-.intro { padding-block: 48px 8px; display: grid; gap: 14px; }
-.intro h1 { font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 700; text-transform: uppercase; line-height: .9; }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; }
-.jump a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet);
-  font-family: var(--mono); font-size: .76rem; letter-spacing: .06em; color: var(--ink-soft); text-decoration: none; transition: border-color .2s, color .2s; }
-.jump a .ic { width: 15px; height: 15px; }
-.jump a:hover { color: var(--accent); border-color: var(--accent); }
+.intro { padding-block: clamp(56px, 8vw, 96px) 8px; display: grid; gap: 16px; }
+.intro h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.intro > p:not(.eyebrow) { color: var(--ink-soft); max-width: 60ch; font-size: 1.08rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 6px; }
+.jump a { padding: 2px 0; font: 500 .94rem var(--body); color: var(--ink-soft); text-decoration: none; }
+.jump a .ic { display: none; }
+.jump a:hover { color: var(--ink); }
 .demo { display: grid; gap: 18px; }
 .demo header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
-.kind { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; padding: 3px 9px; border: 1px solid currentColor; }
-.kind.live { color: var(--accent); }
-.kind.stills { color: var(--mark); }
-.kind .ic { width: 14px; height: 14px; }
-.player { background: #080c0c; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+.kind { display: inline-flex; align-items: center; gap: 8px; font: 500 .86rem var(--body); color: var(--ink-soft); }
+.kind::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.kind.live { color: var(--ok); }
+.kind.stills { color: var(--ink-soft); }
+.kind .ic { display: none; }
+.player { background: #080808; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; }
 .player.wide { aspect-ratio: 1600 / 672; }
 .player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #080c0c; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
@@ -118,7 +120,6 @@ body { margin: 0; }
   <footer><p>Grafiken i Unreal-skärmbilderna kommer från licensierade paket av sina upphovspersoner på Fab och Unreal Marketplace och från Epic Games exempelprojekt.</p></footer>
 </div>
 <script src="ui.js"></script>
-<script src="fx.js"></script>
 <script>
 document.addEventListener("click", (e) => {
   const img = e.target.closest(".shots img"); if (!img) return;

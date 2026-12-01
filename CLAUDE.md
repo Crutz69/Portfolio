@@ -11,18 +11,29 @@ The user's public CV portfolio. The user writes in Swedish; reply in Swedish. Th
   - The language comes from `?lang=sv|en`, then the visitor's last pick (`localStorage` key `portfolio-lang`), then the browser language.
   - `sundmark.sv.html` and `media.sv.html` are Swedish copies of the English pages. When you change an English page, change its Swedish copy too.
   - On the Swedish home page, links to `sundmark.html` and `media.html` go to the `.sv.html` copies (`SV_PAGES` in `app.js`).
-- Motion: `fx.js` is shared by all pages. It draws the live 3D terrain in the title area, adds depth to the title, tilts the project pictures and makes content rise into view. With `prefers-reduced-motion` the terrain is drawn once and nothing moves. If `fx.js` is missing, the pages fall back to the still 2D contours.
-- Icons: `ui.js` is shared by all pages and loads before `fx.js`. It holds the line icons, the GB and SE flags for the language switch, and the back-to-top button.
+- Look (2026-12-01, the user: the moving lines made it look AI-made; wanted it more serious, stylish and easier to navigate):
+  - `theme.css` is loaded by every page after its own styles: colours (light and dark), Inter / Inter Tight, the top bar, the EN / SV switch and the buttons.
+    `site.css` holds the home page and demo page components.
+  - No motion: no terrain canvas, no tilt, no rise-in, no counting numbers. `fx.js` is no longer loaded by any page; do not add it back.
+  - Sentence case everywhere, no spaced monospace capitals, no icons in the menu, buttons or labels, no glow.
+  - The hero ends with a large picture of the work: `hero` in the JSON (`src`, `alt`, `caption`, Swedish in `hero.sv`).
+  - `jonkoping` in the JSON: the Jönköping section (map, facts, points, gallery with `caption` and an honest `label` per picture). `timeline`: the
+    development timeline of MySurvivalGame (dates as 2026-09-26 or 2026-10-29 – 11-03; app.js writes them out per language). Source material and
+    the facts behind every number: `source/update-2026-11-30/README.md`.
+  - Project pictures that link somewhere show a label with the link's text (the user found it unclear that the picture could be clicked).
+  - The menu has six links since Jönköping was added: Work, Jönköping, Experience, About, Demos, Contact.
+  - Never show the armor (the user, 2026-12-01).
+- Icons: `ui.js` is shared by all pages. It holds the line icons (still used for the back arrow, the contact links and the back-to-top button) and the flags, which `theme.css` hides.
   - Static pages write `<i data-icon="name"></i>`; `app.js` calls `PortfolioUI.icon(name)`.
   - The JSON picks icons with `factIcons` (one per fact) and `icon` on each `approach.areas` item; the Swedish areas use the English icons by position.
-  - The top bar is sticky, and the menu lights the section on screen.
-  - `sundmark*.html` do not load `site.css`; their inline styles copy the bar, switch and icon rules. Change both when you change one.
+  - The top bar is sticky, and the menu underlines the section on screen.
+  - `sundmark*.html` do not load `site.css`; they load `theme.css` after their inline styles, which sets their colours, type, bar and title.
 - 3D models: the `models` block in the JSON drives a `<model-viewer>` section (pinned to @google/model-viewer 3.5.0 on jsdelivr, loaded only near the section).
   - Files live in `models/*.glb`, with 480×360 WebP thumbnails at `img/model-*.webp`. They are Tripo AI models from Chaos Crown (`Documents\Unreal Projects\RTSTemplate`) and the APC from MySurvivalGame.
   - They were converted in Blender: decimated to at most 55 000 triangles, textures at 1024 px, centred, longest side 2 m. Keep each GLB under about 4 MB.
   - The APC is different: its weathered paint is a node setup glTF cannot carry. It was baked from `APC_rigged.blend` (exterior only, 120 000 triangles, 2048 px colour and normal maps, Draco-compressed, 2.6 MB). model-viewer fetches the Draco decoder from gstatic.com.
   - "Tripo" in the user's messages means Tripo AI. Describe each model by what was actually done to it.
-- Static build for normal hosting: `python build_static.py` writes `dist/` (complete HTML documents, img/, media/*.mp4).
+- Static build for normal hosting: `python build_static.py` writes `dist/` (complete HTML documents, theme.css, img/, media/*.mp4).
   - Target: Vercel, imported from a GitHub repo of this folder. `vercel.json` runs `python3 build_static.py` and serves `dist/`; `.gitignore` keeps `dist/` and `source/` out. Custom domain `portfolio.amastack.com`. The DNS for amastack.com is on Cloudflare (CNAME, DNS only).
   - The user pushes and deploys themselves. Pushing or deploying needs the user's own login and a go-ahead each time.
 - claude.ai copy: https://claude.ai/artifact/NDaB2uHkRd2P6UXdHtM3rf. It is private until the user shares it.

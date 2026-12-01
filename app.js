@@ -20,14 +20,14 @@
       background: "Background", aboutMe: "About me", workWith: "Languages and tools", letsTalk: "Let's talk", copy: "Copy address", copied: "Copied",
       selected: "Selected, press Ctrl+C", live: "Procedural terrain, drawn live in your browser", seeDemos: "Watch the demos", demo: "See the demo",
       code: "Source code", glance: "At a glance", caseLink: "Case study", caseEyebrow: "How it works", smallTests: "Smaller tests", smallNote: "Shorter experiments to try an idea, an engine or a tool.", problem: "The problem", approachSteps: "What the code does", limits: "Where it stops",
-      models: "3D", modelsEyebrow: "3D models", modelHint: "Drag to rotate · scroll to zoom", modelPick: "Choose a model", modelAlt: "3D model", modelStill: "Still picture in this preview · turn it in 3D on portfolio.amastack.com" },
+      models: "3D", modelsEyebrow: "3D models", jkEyebrow: "The new map", timelineEyebrow: "Timeline", jkNav: "Jönköping", visit: "Open", modelHint: "Drag to rotate · scroll to zoom", modelPick: "Choose a model", modelAlt: "3D model", modelStill: "Still picture in this preview · turn it in 3D on portfolio.amastack.com" },
     sv: { language: "Språk", sections: "Avsnitt", work: "Projekt", skills: "Kunskaper", skillsEyebrow: "Kunskaper och arbetssätt", experience: "Erfarenhet", demos: "Demos", about: "Om mig", contact: "Kontakt",
       seeWork: "Se projekten", getInTouch: "Hör av dig", selectedWork: "Utvalda arbeten", projects: "Projekt", empty: "Projekten visas här.",
       featured: "Utvalt", readCase: "Läs fallstudien", open: "Öppna", tools: "Verktyg och ämnen", expEyebrow: "Erfarenhet och utbildning",
       background: "Bakgrund", aboutMe: "Om mig", workWith: "Språk och verktyg", letsTalk: "Hör av dig", copy: "Kopiera adressen", copied: "Kopierad",
       selected: "Markerad, tryck Ctrl+C", live: "Procedurell terräng, ritad live i din webbläsare", seeDemos: "Se demos", demo: "Se demot",
       code: "Källkod", glance: "I korthet", caseLink: "Fallstudie", caseEyebrow: "Så fungerar det", smallTests: "Mindre tester", smallNote: "Kortare experiment för att prova en idé, en motor eller ett verktyg.", problem: "Problemet", approachSteps: "Vad koden gör", limits: "Var den slutar",
-      models: "3D", modelsEyebrow: "3D-modeller", modelHint: "Dra för att vrida · scrolla för att zooma", modelPick: "Välj en modell", modelAlt: "3D-modell", modelStill: "Stillbild i förhandsvisningen · vrid den i 3D på portfolio.amastack.com" }
+      models: "3D", modelsEyebrow: "3D-modeller", jkEyebrow: "Den nya kartan", timelineEyebrow: "Tidslinje", jkNav: "Jönköping", visit: "Öppna", modelHint: "Dra för att vrida · scrolla för att zooma", modelPick: "Välj en modell", modelAlt: "3D-modell", modelStill: "Stillbild i förhandsvisningen · vrid den i 3D på portfolio.amastack.com" }
   };
   // pages of this site that have a Swedish copy
   const SV_PAGES = { "sundmark.html": "sundmark.sv.html", "media.html": "media.sv.html" };
@@ -91,7 +91,7 @@
   function lines(text) { return String(text || "").split(/\n{2,}/).map(s => s.trim()).filter(Boolean); }
   // an icon from ui.js, or nothing when that file is not loaded
   function ic(name) { return window.PortfolioUI && name ? window.PortfolioUI.icon(name) : null; }
-  function eyebrow(icon, text) { return h("p", { class: "eyebrow" }, ic(icon), text); }
+  function eyebrow(icon, text) { return h("p", { class: "eyebrow" }, text); }
 
   // ---------- render ----------
   function render() {
@@ -99,21 +99,18 @@
     document.documentElement.lang = lang;
     app.replaceChildren();
     const wrap = h("div", { class: "wrap" });
-    const nl = (href, icon, label) => h("a", { href, class: "nl" }, ic(icon), h("span", {}, label));
+    const nl = (href, label) => h("a", { href, class: "nl" }, label);
     wrap.append(
       h("header", { class: "top" },
         h("a", { class: "mark", href: "#top" }, data.name || "Portfolio"),
-        h("nav", { "aria-label": ui("sections") }, nl("#work", "grid", ui("work")), data.models ? nl("#models", "cube", ui("models")) : null,
-          data.approach ? nl("#skills", "cpu", ui("skills")) : null,
-          (data.experience || []).length ? nl("#experience", "briefcase", ui("experience")) : null,
-          nl(localize("media.html"), "film", ui("demos")), nl("#about", "user", ui("about")), nl("#contact", "mail", ui("contact"))),
+        h("nav", { "aria-label": ui("sections") }, nl("#work", ui("work")), data.jonkoping ? nl("#jonkoping", ui("jkNav")) : null,
+          (data.experience || []).length ? nl("#experience", ui("experience")) : null,
+          nl("#about", ui("about")), nl(localize("media.html"), ui("demos")), nl("#contact", ui("contact"))),
         langSwitch()),
-      ...[plate(), glance(), work(), cases(), models(), approach(), experience(), about(), contact()].filter(Boolean),
+      ...[plate(), glance(), work(), jonkoping(), timeline(), cases(), models(), approach(), experience(), about(), contact()].filter(Boolean),
       h("footer", {}, h("p", {}, tx(data, "footer") || ""), h("p", {}, "© " + new Date().getFullYear() + " " + (data.name || "")))
     );
     app.append(wrap);
-    drawTopo();
-    startFx();
     spy();
     if (editing) app.append(editbar());
     else if (canEdit) app.append(editToggle());
@@ -121,7 +118,7 @@
   function langSwitch() {
     return h("span", { class: "lang", role: "group", "aria-label": ui("language") }, LANGS.map(l =>
       h("a", { href: "?lang=" + l, hreflang: l, lang: l, "aria-label": l === "sv" ? "Svenska" : "English", "aria-current": l === lang ? "true" : null,
-        onclick: (e) => { e.preventDefault(); if (l !== lang) setLang(l); } }, ic(l === "sv" ? "flag-se" : "flag-gb"), h("span", {}, l.toUpperCase()))));
+        onclick: (e) => { e.preventDefault(); if (l !== lang) setLang(l); } }, l.toUpperCase())));
   }
   // the menu marks the section on screen
   let spyIo = null, spyEnd = false, spyMark = null, spyPin = null;
@@ -151,17 +148,17 @@
   }
 
   function plate() {
-    const p = h("header", { class: "plate", id: "top" }, h("canvas", { id: "topo", "aria-hidden": "true" }));
+    const p = h("header", { class: "plate", id: "top" });
     p.append(h("p", { class: "eyebrow" }, tx(data, "headline") || ""));
     p.append(h("h1", {}, data.name || ""));
     if (tx(data, "intro")) p.append(h("p", { class: "lede" }, tx(data, "intro")));
-    const acts = h("div", { class: "actions" }, h("a", { class: "btn solid", href: "#work" }, ic("grid"), ui("seeWork")),
-      h("a", { class: "btn", href: localize("media.html") }, ic("play") || h("span", { "aria-hidden": "true" }, "▶"), ui("seeDemos")), h("a", { class: "btn", href: "#contact" }, ic("mail"), ui("getInTouch")));
+    const acts = h("div", { class: "actions" }, h("a", { class: "btn solid", href: "#work" }, ui("seeWork")), h("a", { class: "btn", href: "#contact" }, ui("getInTouch")));
     p.append(acts);
-    // factIcons: one icon name per fact, in the same order
-    const fi = data.factIcons || [];
-    if ((tx(data, "facts") || []).length) p.append(h("div", { class: "facts mono" }, tx(data, "facts").map((f, i) => h("span", {}, ic(fi[i]), f))));
-    if (window.PortfolioFX) p.append(h("p", { class: "hud mono", "aria-hidden": "true" }, h("span", {}, ui("live")), h("span", { class: "fps" })));
+    if ((tx(data, "facts") || []).length) p.append(h("p", { class: "facts" }, tx(data, "facts").map(f => h("span", {}, f))));
+    // a large picture of the work under the title: data.hero {src, alt, caption}, Swedish in hero.sv
+    const hs = data.hero && coverSrc(data.hero);
+    if (hs) p.append(h("figure", { class: "heroimg" }, h("img", { src: hs, alt: tx(data.hero, "alt") || "", fetchpriority: "high" }),
+      tx(data.hero, "caption") ? h("figcaption", {}, tx(data.hero, "caption")) : null));
     if (editing) p.append(h("div", { class: "actions" }, h("button", { class: "tbtn", type: "button", onclick: () => profileDialog() }, "Edit name, intro and contact")));
     return p;
   }
@@ -170,24 +167,7 @@
   function glance() {
     const items = tx(data.glance, "items") || [];
     if (!items.length) return null;
-    const strip = h("ul", { class: "glance", "aria-label": ui("glance") }, items.map(x => h("li", {}, h("b", { "data-count": /^\d+$/.test(x.n) ? x.n : null }, x.n), h("span", {}, x.text))));
-    const counts = strip.querySelectorAll("[data-count]");
-    const still = window.PortfolioFX ? window.PortfolioFX.still() : true;
-    if (!still && "IntersectionObserver" in window && counts.length) {
-      counts.forEach(el => { el.textContent = "0"; });
-      const io = new IntersectionObserver((es) => {
-        if (!es.some(e => e.isIntersecting)) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const step = (now) => {
-          const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
-          counts.forEach(el => { el.textContent = String(Math.round(e * +el.dataset.count)); });
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, { threshold: .4 });
-      io.observe(strip);
-    }
+    const strip = h("ul", { class: "glance", "aria-label": ui("glance") }, items.map(x => h("li", {}, h("b", {}, x.n), h("span", {}, x.text))));
     return strip;
   }
 
@@ -217,7 +197,9 @@
     // without a cover the card gets a title plate on contour lines instead of an empty box
     const img = src ? h("img", { src, alt: tx(p, "coverAlt") || p.title || "", loading: "lazy" }) : h("div", { class: "noimg", role: "img", "aria-label": p.title || "Project" }, h("span", {}, p.title || ""));
     const href = safeHref(localize(p.link));
-    return href ? h("a", { class: cls, href, target: external(href) ? "_blank" : null, rel: external(href) ? "noopener" : null, "aria-label": p.title }, img) : h("div", { class: cls }, img);
+    if (!href) return h("div", { class: cls }, img);
+    const go = h("span", { class: "go", "aria-hidden": "true" }, (tx(p, "linkLabel") || ui("open")) + (external(href) ? " ↗" : " →"));
+    return h("a", { class: cls + " haslink", href, target: external(href) ? "_blank" : null, rel: external(href) ? "noopener" : null, "aria-label": (p.title || "") + ": " + (tx(p, "linkLabel") || ui("open")) }, img, go);
   }
   function metaLine(p) {
     const bits = [p.year, tx(p, "role")].filter(Boolean);
@@ -234,6 +216,46 @@
     const c = /^https:\/\//i.test(p.code || "") ? link(p.code, ui("code"), "more code") : null;
     if (c) c.prepend(ic("code") || "</> ");
     return a || b || s || c ? h("p", { class: "morerow" }, a, b, s, c) : null;
+  }
+
+  // Jönköping: the map of the whole level, its key numbers, a few views and what was built (data.jonkoping)
+  function shot(x, cls) {
+    const src = coverSrc(x);
+    if (!src) return null;
+    const cap = [tx(x, "caption"), tx(x, "label")].filter(Boolean);
+    return h("figure", { class: cls || null }, h("a", { href: src, target: "_blank", rel: "noopener", class: "zoom" }, h("img", { src, alt: tx(x, "alt") || "", loading: "lazy" })),
+      cap.length ? h("figcaption", {}, tx(x, "caption") || "", tx(x, "label") ? h("span", { class: "label" }, tx(x, "label")) : null) : null);
+  }
+  function jonkoping() {
+    const j = data.jonkoping;
+    if (!j) return null;
+    const s = h("section", { id: "jonkoping", "aria-labelledby": "jkh" }, h("header", {}, eyebrow(null, ui("jkEyebrow")), h("h2", { id: "jkh" }, tx(j, "title") || ""),
+      tx(j, "intro") ? h("p", { class: "col" }, tx(j, "intro")) : null));
+    const facts = tx(j, "facts") || [];
+    s.append(h("div", { class: "jk" }, shot(j.map, "jkmap"),
+      h("div", { class: "jkside" },
+        facts.length ? h("ul", { class: "jkfacts" }, facts.map(f => h("li", {}, h("b", {}, f.n), h("span", {}, f.text)))) : null,
+        (tx(j, "points") || []).length ? h("ul", { class: "jkpoints" }, tx(j, "points").map(x => h("li", {}, x))) : null)));
+    const g = (j.gallery || []).map(x => shot(x)).filter(Boolean);
+    if (g.length) s.append(h("div", { class: "gallery" }, g));
+    return s;
+  }
+  // the development timeline of the game (data.timeline); dates like 2026-09-26 or 2026-10-29 – 11-03 read as "26 Sep 2026" or "29 Oct – 3 Nov 2026"
+  const MONTHS = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], sv: ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"] };
+  function when(s) {
+    const M = MONTHS[lang], m = String(s || "").match(/^(\d{4})-(\d{2})(?:-(\d{2}))?(?:\s*[–-]\s*(\d{2})-(\d{2}))?$/);
+    if (!m) return s || "";
+    const [, y, m1, d1, m2, d2] = m, mo = (x) => M[+x - 1];
+    if (!d1) return mo(m1) + " " + y;
+    if (!m2) return +d1 + " " + mo(m1) + " " + y;
+    return m1 === m2 ? +d1 + "–" + +d2 + " " + mo(m1) + " " + y : +d1 + " " + mo(m1) + " – " + +d2 + " " + mo(m2) + " " + y;
+  }
+  function timeline() {
+    const tl = data.timeline, items = (tl && tl.items) || [];
+    if (!items.length) return null;
+    return h("section", { id: "timeline", "aria-labelledby": "tlh" }, h("header", {}, eyebrow(null, ui("timelineEyebrow")), h("h2", { id: "tlh" }, tx(tl, "title") || ""),
+      tx(tl, "intro") ? h("p", { class: "col" }, tx(tl, "intro")) : null),
+      h("ol", { class: "tl" }, items.map(x => h("li", {}, h("p", { class: "when" }, when(x.date)), h("div", {}, h("h3", {}, tx(x, "title") || ""), h("p", {}, tx(x, "text") || ""))))));
   }
 
   // case studies: a problem, the steps the code takes, and its limits (edited in index.html, like experience)
@@ -267,7 +289,6 @@
   }
   function card(p, i, number) {
     const c = h("article", { class: "card" }, picture(p, "pic"),
-      h("p", { class: "no" }, String(number).padStart(2, "0")),
       h("h3", {}, safeHref(p.link) ? link(p.link, p.title || "Untitled") : (p.title || "Untitled")),
       metaLine(p), tx(p, "summary") ? h("p", { class: "sum" }, tx(p, "summary")) : null, tagList(p));
     const more = moreLinks(p, ui("open"));
@@ -391,46 +412,6 @@
     s.append(box);
     return s;
   }
-
-  // ---------- motion (fx.js): live 3D terrain, depth on the title, tilting pictures, content rising into view ----------
-  function startFx() {
-    const fx = window.PortfolioFX; if (!fx) return;
-    const fps = app.querySelector(".hud .fps"), plateEl = app.querySelector(".plate");
-    const layers = [[".eyebrow", 4], ["h1", 12], [".lede", 7]].map(([s, d]) => [plateEl.querySelector(s), d]).filter(([el]) => el);
-    fx.terrain(document.getElementById("topo"), { layers, onFps: (n) => { if (fps) fps.textContent = n ? n + " fps" : ""; } });
-    if (editing) return; // the editor re-renders on every change; keep it still
-    fx.reveal(app, "section > header, .feature, .card, .case, .areas > div, .principles li, .cv li, .twocol > div, .contact > *");
-    fx.tilt(app, ".pic");
-  }
-
-  // ---------- topographic lines (the still fallback when fx.js is not loaded) ----------
-  function drawTopo() {
-    if (window.PortfolioFX) return;
-    const cv = document.getElementById("topo"); if (!cv) return;
-    const r = cv.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-    const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height);
-    const col = getComputedStyle(document.documentElement).getPropertyValue("--rule").trim() || "#c9d2cf";
-    const W = 120, H = Math.max(30, Math.round(120 * cv.height / cv.width)); const f = new Float32Array(W * H);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const u = x / W * 6, v = y / H * 6 * H / W;
-      f[y * W + x] = Math.sin(u * 1.1 + Math.cos(v * .9)) + .6 * Math.cos(v * 1.7 - u * .5) + .35 * Math.sin((u + v) * 2.3) + u * .18;
-    }
-    g.strokeStyle = col; g.lineWidth = dpr; const sx = cv.width / (W - 1), sy = cv.height / (H - 1);
-    for (let lv = -2; lv <= 3; lv += .2) {
-      g.beginPath();
-      for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) {
-        const a = f[y * W + x], b = f[y * W + x + 1], c = f[(y + 1) * W + x + 1], d = f[(y + 1) * W + x]; const pts = [];
-        const e = (p, q, x0, y0, x1, y1) => { if ((p < lv) !== (q < lv)) { const t = (lv - p) / (q - p); pts.push([(x0 + (x1 - x0) * t) * sx, (y0 + (y1 - y0) * t) * sy]); } };
-        e(a, b, x, y, x + 1, y); e(b, c, x + 1, y, x + 1, y + 1); e(c, d, x + 1, y + 1, x, y + 1); e(d, a, x, y + 1, x, y);
-        if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); }
-      }
-      g.stroke();
-    }
-  }
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawTopo, 150); });
-  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawTopo); } catch (e) {}
-  new MutationObserver(drawTopo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   // ---------- editing ----------
   function change(mutator) {
